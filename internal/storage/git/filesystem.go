@@ -649,7 +649,7 @@ func (f *filesystem) commit(ctx context.Context, msg string) (*object.Commit, er
 		When:  time.Now().UTC(),
 	}
 
-	if actor := authn.ActorFromContext(ctx); actor != nil {
+	if actor := authn.ActorFromContext(ctx); actor != nil && actor.Name != "" {
 		signature.Name = actor.Name
 		signature.Email = actor.Email
 	}
